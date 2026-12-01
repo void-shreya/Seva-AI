@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ivory-50 text-slate-900 font-sans transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white border border-slate-200/80 rounded-2xl shadow-sm dark:bg-slate-900 dark:border-slate-800;
+  }
+  .card-interactive {
+    @apply bg-white border border-slate-200/80 rounded-2xl shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-navy-300 hover:shadow-md dark:bg-slate-900 dark:border-slate-800 dark:hover:border-indigo-500/50;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-navy-800 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-navy-700 focus:outline-none focus:ring-2 focus:ring-navy-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-150 dark:bg-indigo-600 dark:hover:bg-indigo-500 dark:focus:ring-offset-slate-950;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-ivory-100 hover:border-navy-300 focus:outline-none focus:ring-2 focus:ring-navy-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-150 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:border-slate-600;
+  }
+  .btn-teal {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-150 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400;
+  }
+  .input-field {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-navy-600 focus:outline-none focus:ring-2 focus:ring-navy-500/20 transition-colors dark:border-slate-700 dark:bg-slate-800/90 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-teal-400;
+  }
+}
+
+/* Give legacy light-only utility classes a readable dark appearance unless a
+   component already defines an explicit dark variant for that property. */
+@layer utilities {
+  html.dark [class~="text-slate-950"]:not([class*="dark:text-"]),
+  html.dark [class~="text-slate-900"]:not([class*="dark:text-"]) {
+    color: #f8fafc;
+  }
+
+  html.dark [class~="text-slate-800"]:not([class*="dark:text-"]),
+  html.dark [class~="text-slate-700"]:not([class*="dark:text-"]) {
+    color: #e2e8f0;
+  }
+
+  html.dark [class~="text-slate-600"]:not([class*="dark:text-"]) {
+    color: #cbd5e1;
+  }
+
+  html.dark [class~="text-slate-500"]:not([class*="dark:text-"]) {
+    color: #94a3b8;
+  }
+
+  html.dark [class~="text-navy-950"]:not([class*="dark:text-"]),
+  html.dark [class~="text-navy-900"]:not([class*="dark:text-"]),
+  html.dark [class~="text-navy-800"]:not([class*="dark:text-"]) {
+    color: #f1f5f9;
+  }
+
+  html.dark [class~="text-navy-700"]:not([class*="dark:text-"]) {
+    color: #a5b4fc;
+  }
+
+  html.dark [class~="bg-white"]:not([class*="dark:bg-"]) {
+    background-color: #0f172a;
+  }
+
+  html.dark [class~="bg-ivory-50"]:not([class*="dark:bg-"]),
+  html.dark [class~="bg-slate-50"]:not([class*="dark:bg-"]) {
+    background-color: #020617;
+  }
+
+  html.dark [class~="bg-slate-100"]:not([class*="dark:bg-"]),
+  html.dark [class~="bg-slate-200"]:not([class*="dark:bg-"]) {
+    background-color: #1e293b;
+  }
+
+  html.dark [class~="border-slate-100"]:not([class*="dark:border-"]),
+  html.dark [class~="border-slate-200"]:not([class*="dark:border-"]),
+  html.dark [class~="border-slate-300"]:not([class*="dark:border-"]) {
+    border-color: #334155;
+  }
+}
+
+@media print {
+  header,
+  aside,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}
