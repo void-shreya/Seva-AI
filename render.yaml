@@ -20,10 +20,18 @@ services:
         sync: false
       - key: JWT_SECRET
         generateValue: true
+      # Resolve these from the Python agent service so the backend cannot
+      # accidentally call itself or use a different internal secret.
       - key: AGENT_SERVICE_URL
-        sync: false
+        fromService:
+          type: web
+          name: seva-ai-agent-service
+          envVarKey: RENDER_EXTERNAL_URL
       - key: AGENT_SERVICE_SECRET
-        sync: false
+        fromService:
+          type: web
+          name: seva-ai-agent-service
+          envVarKey: AGENT_SERVICE_SECRET
       - key: FRONTEND_URL
         sync: false
 
@@ -47,4 +55,4 @@ services:
       - key: SUPABASE_SERVICE_ROLE_KEY
         sync: false
       - key: AGENT_SERVICE_SECRET
-        sync: false
+        generateValue: true
