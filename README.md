@@ -215,13 +215,13 @@ Set the backend’s `AGENT_SERVICE_URL` to the agent service’s deployed base U
 
 ### Vercel: frontend
 
-Import the repository into Vercel and set the **Root Directory** to `frontend`. Add this environment variable:
+Import the repository into Vercel and set the **Root Directory** to `frontend`. If you use a different backend deployment, set this environment variable:
 
 | Name | Value |
 |---|---|
-| `VITE_API_BASE_URL` | `https://your-backend.onrender.com/api` |
+| `VITE_BACKEND_API_URL` | `https://your-backend.onrender.com/api` |
 
-Replace the example hostname with the actual Render backend URL, then redeploy the frontend. `frontend/vercel.json` rewrites client-side routes to `index.html`.
+Replace the example hostname with the actual **Node backend** URL, then redeploy the frontend. Do not use the Python agent-service URL here. `frontend/vercel.json` rewrites client-side routes to `index.html`.
 
 ## Project layout
 
