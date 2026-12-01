@@ -33,7 +33,7 @@ services:
           name: seva-ai-agent-service
           envVarKey: AGENT_SERVICE_SECRET
       - key: FRONTEND_URL
-        sync: false
+        value: https://seva-ai-im6p.vercel.app,https://seva-ai-ivory.vercel.app
 
   - type: web
     name: seva-ai-agent-service

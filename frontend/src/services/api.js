@@ -2,13 +2,15 @@ import axios from 'axios';
 
 // Keep the browser pointed at the Node API. In particular, the Python ADK
 // agent URL is not an API base: it does not expose /api/auth or /api/users.
-const configuredApiBaseUrl = import.meta.env.VITE_BACKEND_API_URL;
+const configuredApiBaseUrl = import.meta.env.VITE_BACKEND_API_URL || import.meta.env.VITE_API_BASE_URL;
 
+// Use the Node API in production even if an old Vercel variable still points
+// to the Python agent service (which does not provide /api/auth, /api/users,
+// or the rest of this browser API).
 export const API_BASE_URL = (
-  configuredApiBaseUrl ||
-  (import.meta.env.PROD
+  import.meta.env.PROD
     ? 'https://seva-ai-d2ly.onrender.com/api'
-    : import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api')
+    : configuredApiBaseUrl || 'http://localhost:5000/api'
 ).replace(/\/+$/, '');
 
 const api = axios.create({

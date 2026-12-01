@@ -23,15 +23,29 @@ export function createApp({ db = supabaseService, agentClient = agentServiceClie
   app.set('trust proxy', 1);
   app.use(helmet());
 
-  const allowedOrigins = env.frontendUrl
+  const configuredOrigins = env.frontendUrl
     .split(',')
     .map((o) => o.trim())
-    .filter(Boolean);
+    .filter(Boolean)
+    .map((origin) => {
+      try {
+        return new URL(origin).origin;
+      } catch {
+        return origin.replace(/\/+$/, '');
+      }
+    });
+  const allowedOrigins = new Set([
+    ...configuredOrigins,
+    // Production Vercel domains used by this project. Keep this allowlist
+    // explicit so missing/mistyped Render FRONTEND_URL cannot block sign-up.
+    'https://seva-ai-im6p.vercel.app',
+    'https://seva-ai-ivory.vercel.app',
+  ]);
 
   app.use(
     cors({
       origin(origin, callback) {
-        if (!origin || allowedOrigins.includes(origin) || env.nodeEnv === 'development' || env.nodeEnv === 'test') {
+        if (!origin || allowedOrigins.has(origin) || env.nodeEnv === 'development' || env.nodeEnv === 'test') {
           return callback(null, true);
         }
         return callback(new Error('CORS origin not allowed'));
