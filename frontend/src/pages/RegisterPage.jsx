@@ -67,7 +67,11 @@ export default function RegisterPage() {
       const apiMsg =
         err.response?.data?.error?.details?.[0]?.message ||
         err.response?.data?.message ||
-        'Registration failed. Please try again.';
+        (err.code === 'ECONNABORTED'
+          ? 'The server is taking longer than expected to start. Please wait a moment and try again.'
+          : err.code === 'ERR_NETWORK'
+          ? 'Could not reach the SEVA AI server. Please check your connection and try again.'
+          : 'Registration failed. Please try again.');
       setError(apiMsg);
     } finally {
       setSubmitting(false);

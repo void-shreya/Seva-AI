@@ -38,8 +38,9 @@ api.interceptors.response.use(
 );
 
 export const authApi = {
-  register: (payload) => api.post('/auth/register', payload).then((r) => r.data),
-  login: (payload) => api.post('/auth/login', payload).then((r) => r.data),
+  // Free hosted instances may need time to wake on the first request.
+  register: (payload) => api.post('/auth/register', payload, { timeout: 120000 }).then((r) => r.data),
+  login: (payload) => api.post('/auth/login', payload, { timeout: 120000 }).then((r) => r.data),
   me: () => api.get('/auth/me').then((r) => r.data),
   logout: () => api.post('/auth/logout').then((r) => r.data),
 };

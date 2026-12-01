@@ -1,8 +1,16 @@
 import { getSupabaseAdmin } from '../config/supabase.js';
 import { AppError } from '../utils/apiResponse.js';
+import logger from '../utils/logger.js';
 
 function handleDbError(error, fallbackMessage = 'Database operation failed') {
   if (!error) return;
+  if (error.code === 'PGRST205' || error.code === '42P01') {
+    throw new AppError(
+      'The application database schema is not installed or is not refreshed. Run database/schema.sql in the Supabase SQL Editor, then reload the schema cache.',
+      503,
+      'DATABASE_SCHEMA_NOT_READY'
+    );
+  }
   const err = new AppError(error.message || fallbackMessage, 500, 'DATABASE_ERROR');
   err.pgCode = error.code;
   throw err;
@@ -57,7 +65,14 @@ export const supabaseService = {
       .insert({ user_id: user.id });
 
     if (profileErr && profileErr.code !== '23505') {
-      handleDbError(profileErr, 'Failed to initialize user profile');
+      // Profile data is optional during sign-up. A missing profile table or
+      // transient profile write must not strand a valid account after the
+      // users row has already been created.
+      logger.warn('User account created but profile initialization failed', {
+        userId: user.id,
+        code: profileErr.code,
+        message: profileErr.message,
+      });
     }
 
     return user;

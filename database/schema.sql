@@ -454,3 +454,6 @@ CREATE POLICY storage_documents_delete_own ON storage.objects
     bucket_id = 'seva-documents'
     AND (storage.foldername(name))[1] = public.current_actor_id()::text
   );
+
+-- Make newly created/changed tables visible immediately through Supabase REST.
+NOTIFY pgrst, 'reload schema';

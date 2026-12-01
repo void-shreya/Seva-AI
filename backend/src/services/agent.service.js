@@ -11,23 +11,45 @@ export function emitSessionStreamEvent(sessionId, payload) {
   sessionStreamBus.emit(`session:${sessionId}`, payload);
 }
 
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+function isTransientUnavailable(error) {
+  return [502, 503, 504].includes(error.response?.status) ||
+    ['ECONNREFUSED', 'ECONNRESET', 'EHOSTUNREACH'].includes(error.code);
+}
+
 export function createAgentServiceClient(httpClient = axios) {
   return {
     async invokeExecute(payload) {
-      try {
-        const res = await httpClient.post(
-          `${env.agentServiceUrl}/agents/execute`,
-          payload,
-          {
-            headers: {
-              'Content-Type': 'application/json',
-              'X-Agent-Secret': env.agentServiceSecret,
-            },
-            timeout: 90000,
+      let err;
+      for (let attempt = 0; attempt < 2; attempt += 1) {
+        try {
+          const res = await httpClient.post(
+            `${env.agentServiceUrl}/agents/execute`,
+            payload,
+            {
+              headers: {
+                'Content-Type': 'application/json',
+                'X-Agent-Secret': env.agentServiceSecret,
+              },
+              timeout: 90000,
+            }
+          );
+          return res.data;
+        } catch (requestError) {
+          err = requestError;
+          if (attempt === 0 && isTransientUnavailable(requestError)) {
+            // Render free services can be waking after an idle period. Retry
+            // once after a short pause so a transient proxy 503 does not fail
+            // the citizen's workflow immediately.
+            await wait(8000);
+            continue;
           }
-        );
-        return res.data;
-      } catch (err) {
+          break;
+        }
+      }
+
+      {
         logger.error('Failed to communicate with Python ADK agent service', {
           message: err.message,
           status: err.response?.status,
