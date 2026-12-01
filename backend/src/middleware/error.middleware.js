@@ -1,4 +1,5 @@
 import { ZodError } from 'zod';
+import env from '../config/env.js';
 import { sendError } from '../utils/apiResponse.js';
 import logger from '../utils/logger.js';
 
@@ -49,7 +50,7 @@ export function errorHandler(err, req, res, next) {
 
   return sendError(res, {
     statusCode,
-    message: statusCode >= 500 && process.env.NODE_ENV === 'production'
+    message: statusCode >= 500 && env.nodeEnv === 'production'
       ? 'An unexpected internal error occurred.'
       : err.message || 'An error occurred.',
     code,
