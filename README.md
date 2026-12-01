@@ -1,4 +1,4 @@
-# SEVA AI
+# Seva-AI
 
 **"Making Government Benefits Accessible to Everyone."**<br>
 **Category:** Theme 12 – Agents for Social Good
